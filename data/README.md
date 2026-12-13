@@ -22,11 +22,12 @@ in the Mavrikaki et al. cohort (GEO accession GSE188847). Columns:
 ### `tx2gene.csv` (24 MB)
 Ensembl v104 (GRCh38) transcript-to-gene mapping table used by
 `tximport` to summarize transcript-level Salmon quantifications to
-gene-level counts. Columns:
+gene-level counts. The file keeps its biomaRt column names, and
+`read_tx2gene()` in `config.R` renames them to the names the scripts use:
 
-- `TXNAME`: Ensembl transcript ID with version
-- `GENEID`: Ensembl gene ID with version
-- `GENENAME`: HGNC gene symbol
+- `ensembl_transcript_id_version` → `TXNAME`: Ensembl transcript ID with version
+- `ensembl_gene_id` → `GENEID`: Ensembl gene ID (no version suffix)
+- `external_gene_name` → `GENENAME`: HGNC gene symbol (blank for genes without one)
 
 This file is bundled with the repository to avoid forcing users to
 regenerate it. It corresponds to the Ensembl v104 release available

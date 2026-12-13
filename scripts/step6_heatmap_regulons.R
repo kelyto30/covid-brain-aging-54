@@ -45,7 +45,7 @@ vsd_n54    <- readRDS(file.path(OUT_RDS, "vsd_n54.rds"))
 res_apeglm <- readRDS(file.path(OUT_RDS, "res_apeglm_n45.rds"))
 viper_df   <- readRDS(file.path(OUT_RDS, "viper_df_n45.rds"))
 meta_n54   <- readRDS(file.path(OUT_RDS, "meta_n54.rds"))
-tx2gene    <- read.csv(TX2GENE_PATH, stringsAsFactors = FALSE)
+tx2gene    <- read_tx2gene()
 
 cat("Loaded:\n")
 cat("  vsd_n54:   ", nrow(vsd_n54), "genes x", ncol(vsd_n54), "samples\n")

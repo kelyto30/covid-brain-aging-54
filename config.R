@@ -57,3 +57,26 @@ if (!file.exists(TX2GENE_PATH)) {
        "\nExpected to be bundled in the repository at /data/.")
 }
 # QUANTS_DIR is checked only by step1 (the only script that needs it).
+
+
+# ---- 6. TX2GENE READER -------------------------------------
+# Scripts expect the columns TXNAME, GENEID and GENENAME. The bundled
+# data/tx2gene.csv was exported from biomaRt and uses the biomaRt names
+# (ensembl_transcript_id_version, ensembl_gene_id, external_gene_name),
+# so they are renamed here. A tx2gene file that already uses
+# TXNAME/GENEID/GENENAME is returned unchanged.
+read_tx2gene <- function(path = TX2GENE_PATH) {
+  tx <- read.csv(path, stringsAsFactors = FALSE)
+  biomart <- c(ensembl_transcript_id_version = "TXNAME",
+               ensembl_gene_id               = "GENEID",
+               external_gene_name            = "GENENAME")
+  hit <- names(tx) %in% names(biomart)
+  names(tx)[hit] <- biomart[names(tx)[hit]]
+  need <- c("TXNAME", "GENEID", "GENENAME")
+  if (!all(need %in% names(tx))) {
+    stop("tx2gene file must contain TXNAME, GENEID and GENENAME columns ",
+         "(or their biomaRt equivalents). Found: ",
+         paste(names(tx), collapse = ", "))
+  }
+  tx[, need]
+}

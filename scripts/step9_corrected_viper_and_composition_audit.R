@@ -83,12 +83,7 @@ rule <- function(title) {
 
 
 # ---- 3. SHARED INPUTS ------------------------------------------
-tx2gene   <- read.csv(TX2GENE_PATH, stringsAsFactors = FALSE)
-if (!all(c("GENEID", "GENENAME") %in% names(tx2gene))) {
-  # bundled data/tx2gene.csv uses biomaRt column names
-  names(tx2gene)[names(tx2gene) == "ensembl_gene_id"]    <- "GENEID"
-  names(tx2gene)[names(tx2gene) == "external_gene_name"] <- "GENENAME"
-}
+tx2gene   <- read_tx2gene()
 tx2gene_u <- unique(tx2gene[, c("GENEID", "GENENAME")])
 tx2gene_u$GENEID_clean <- sub("\\.[0-9]+$", "", tx2gene_u$GENEID)
 to_symbol <- function(ids) {

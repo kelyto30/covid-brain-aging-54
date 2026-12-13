@@ -44,7 +44,7 @@ suppressPackageStartupMessages({
 vsd_n54    <- readRDS(file.path(OUT_RDS, "vsd_n54.rds"))
 dds_cc     <- readRDS(file.path(OUT_RDS, "dds_cc_n45.rds"))
 res_raw_df <- readRDS(file.path(OUT_RDS, "res_raw_df_n45.rds"))
-tx2gene    <- read.csv(TX2GENE_PATH, stringsAsFactors = FALSE)
+tx2gene    <- read_tx2gene()
 
 cat("VST (n=54):", nrow(vsd_n54), "genes x", ncol(vsd_n54), "samples\n")
 cat("dds_cc (n=45):", nrow(dds_cc), "genes x", ncol(dds_cc), "samples\n")
