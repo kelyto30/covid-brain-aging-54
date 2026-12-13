@@ -90,7 +90,7 @@ meta$pca_outlier_orig <- meta$sample_id %in% ORIG_OUTLIERS
 # ---- 5. tximport ----------------------------------------------
 files <- setNames(meta$file_path, meta$sample_id)
 
-tx2gene <- read.csv(TX2GENE_PATH, stringsAsFactors = FALSE)
+tx2gene <- read_tx2gene()
 cat("\ntx2gene loaded:", nrow(tx2gene), "transcripts\n")
 
 cat("Running tximport (this takes ~1-2 min for 54 samples)...\n")

@@ -36,7 +36,7 @@ suppressPackageStartupMessages({
 # ---- 2. LOAD STEP 1 OBJECTS ------------------------------------
 dds     <- readRDS(file.path(OUT_RDS, "dds_n54_all_groups.rds"))
 meta    <- readRDS(file.path(OUT_RDS, "meta_n54.rds"))
-tx2gene <- read.csv(TX2GENE_PATH, stringsAsFactors = FALSE)
+tx2gene <- read_tx2gene()
 
 cat("Loaded dds_n54:", nrow(dds), "genes x", ncol(dds), "samples\n")
 
