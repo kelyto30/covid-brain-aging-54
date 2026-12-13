@@ -6,12 +6,12 @@
 
 Analytical pipeline for the manuscript:
 
-> **Cellular composition shifts dominate the COVID-19 brain transcriptomic
-> response: NF-κB, IFN/JAK-STAT and REST master regulators converge on a
-> five-cell-type neurovascular signature in postmortem frontal cortex.**
-> Elechi KW,. *Manuscript in preparation*, 2026.
+> **Cellular composition dominates the COVID-19 frontal cortex
+> transcriptome, while NF-κB, STAT1 and NR2F1 regulatory activity
+> persists after composition correction.**
+> Elechi KW, de Erausquin G. *Manuscript in preparation*, 2026.
 
-This repository contains the complete R pipeline that reproduces the 13 figures
+This repository contains the complete R pipeline that reproduces the figures
 and headline statistics reported in the manuscript. The analysis re-examines
 the public GSE188847 frontal cortex bulk RNA-seq cohort (Mavrikaki et al.,
 *Nature Aging* 2022) using master regulator inference (VIPER + DoRothEA),
@@ -28,7 +28,7 @@ covid-brain-aging-thesis/
 ├── LICENSE                         (MIT)
 ├── CITATION.cff                    (GitHub "Cite this repo" metadata)
 ├── config.R                        (path configuration; edit before running)
-├── scripts/                        (the 9 analysis scripts)
+├── scripts/                        (the 11 analysis scripts)
 │   ├── step1_import_qc_pca_n54_v2.R
 │   ├── step2_deseq2_n45.R
 │   ├── step3_gsea_n45.R
@@ -37,7 +37,9 @@ covid-brain-aging-thesis/
 │   ├── step6_heatmap_regulons.R
 │   ├── step7_clean_figures.R
 │   ├── step7b_regulons_and_composition.R
-│   └── step7d_volcano_labels_v2.R
+│   ├── step7d_volcano_labels_v2.R
+│   ├── step9_corrected_viper_and_composition_audit.R
+│   └── step9b_figures_after_correction.R
 ├── data/
 │   ├── README.md                   (data acquisition instructions)
 │   ├── GSE188847_metadata_clean.csv
@@ -106,6 +108,8 @@ Rscript scripts/step6_heatmap_regulons.R
 Rscript scripts/step7_clean_figures.R
 Rscript scripts/step7b_regulons_and_composition.R
 Rscript scripts/step7d_volcano_labels_v2.R
+Rscript scripts/step9_corrected_viper_and_composition_audit.R
+Rscript scripts/step9b_figures_after_correction.R
 ```
 
 Or interactively from an R session, set the working directory to the repo
@@ -127,12 +131,15 @@ everything else is seconds to a minute or two.
 | DEGs (COVID-19 vs Control, padj < 0.05) | **7,079** (4,086 up / 2,993 down) |
 | Significantly enriched GO:BP terms | **1,708** (1,169 up / 539 down) |
 | Significant TFs (VIPER, padj < 0.05) | **31** (25 activated, 6 suppressed) |
-| Top activated TFs | RELA (+6.91), NFKB1 (+6.83), IRF2 (+5.40), STAT3 (+5.29), STAT2 (+5.17), STAT1 (+4.94) |
+| Top activated TFs | RELA (+6.91), NFKB1 (+6.83), IRF2 (+5.45), STAT3 (+5.29), STAT2 (+5.17), STAT1 (+4.94) |
 | Top suppressed TFs | HMBOX1 (-3.89), NR2F1 (-2.93) |
-| Aging regulator REST | NES = +3.29, padj = 0.016, 8/11 targets sig |
 | Cell types altered (BRETIGEA, padj < 0.05) | 5 of 6 (neurons ↓; astrocytes, microglia, OPCs, endothelial ↑) |
-| DEGs cell-intrinsic (composition-corrected) | **110 (1.7%)** |
-| DEGs composition-driven | **6,493 (98.3%)** |
+| DEGs testable after composition correction | 6,282 (797 removed by independent filtering) |
+| DEGs cell-intrinsic (significant in both models, same direction) | **92 (1.5% of testable)** |
+| DEGs composition-driven | **6,190 (98.5% of testable)** |
+| TFs significant after composition correction | 38 (8 retained, 23 lost, 30 emerged) |
+| TFs retained after correction | RELA, NFKB1, IRF2, STAT3, STAT1 (+4.94 → +4.90), ZNF263, MAZ, NR2F1 (−2.93 → −6.44) |
+| REST | +3.29 (padj 0.016) before correction, +0.15 (padj 0.96) after; not retained |
 
 ---
 
@@ -163,6 +170,10 @@ everything else is seconds to a minute or two.
                    └────────────────┘
 ```
 
+Steps 9 and 9b run last. Step 9 reruns VIPER on the composition-corrected
+model from step 5 and audits the composition partition; step 9b draws
+the final composition and before/after VIPER figures from its tables.
+
 See [`docs/pipeline_overview.md`](docs/pipeline_overview.md) for a
 script-by-script walkthrough including inputs, outputs, and
 reported statistics.
@@ -173,18 +184,14 @@ reported statistics.
 
 ### Outlier handling
 
-This is the **outliers-included** sensitivity analysis. The original
-dissertation analysis used n=42 COVID-vs-Control samples after removing
-three samples (COVID11, COVID14, COVID15) flagged as PCA outliers. The
-analysis here re-runs the full pipeline on n=45 (i.e. all 22 COVID-19 and
-23 Control samples) to test the robustness of the headline findings to
-outlier inclusion.
-
-Each script's console output prints a side-by-side comparison to the
-original n=42 numbers (e.g. `step2` shows 5,637 DEGs originally vs 7,079
-in this re-run). The findings of the dissertation are robust: every
-headline qualitative result (NF-κB activation, REST engagement,
-composition-driven dominance) is preserved.
+The primary analysis uses all 45 COVID-19 and Control samples. An earlier
+version of the analysis (n = 42) removed three COVID-19 samples (COVID11,
+COVID14, COVID15) that separate from the rest of the cohort on PC1 and form
+their own branch in the sample correlation heatmap. Scripts still print the
+n = 42 numbers for comparison (e.g. `step2` shows 5,637 DEGs at n = 42 vs
+7,079 at n = 45). The composition-driven fraction depends on these three
+samples: 86.7% at n = 42 vs 98.4% at n = 45 when cell-intrinsic is defined
+as significant in both models.
 
 ### Composition correction
 
@@ -197,8 +204,18 @@ scores as continuous covariates added to the DESeq2 design:
 
 Including additional cell-type covariates (microglia, OPC, endothelial,
 oligodendrocyte) produced model singularity at the n=45 sample size.
-Neurons and astrocytes were chosen as the two largest cell-type effects
-in the unadjusted Wilcoxon comparison.
+Neurons and astrocytes were chosen because they showed the most
+significant differences in the unadjusted Wilcoxon comparison.
+
+Step 9 classifies an uncorrected DEG as cell-intrinsic only when it is
+significant in the corrected model with the same direction of change.
+DEGs whose corrected padj is NA because of independent filtering are
+reported separately as not testable. Effect-size attenuation is measured
+on unshrunken log fold changes, because apeglm fits its prior separately
+for each model. Step 9 also reruns msVIPER on the corrected Wald
+statistics with identical regulons and settings; it first reruns the
+uncorrected analysis and checks that the original NES values are
+reproduced exactly.
 
 ### Data citation
 
@@ -221,9 +238,12 @@ Israel Deaconess Medical Center.
 - Package version differences may produce small numerical shifts. This
   pipeline was developed with the package versions listed in the
   `sessionInfo()` block at the bottom of this README.
-- DEG counts may differ marginally from the Mavrikaki et al. report
-  (7,079 here vs 6,993 originally) due to apeglm shrinkage and DESeq2
-  version updates; the qualitative biology is identical.
+- DEG counts differ from the Mavrikaki et al. report (7,079 here vs
+  6,993 originally). The original analysis compared 22 cases with 22
+  matched controls using the matching group as a covariate (DESeq2
+  1.30); this pipeline uses all 23 controls with age and sex as
+  covariates (DESeq2 1.42). Apeglm shrinkage does not change p-values
+  or the DEG set.
 
 ---
 
@@ -244,10 +264,10 @@ and this repository. See [`CITATION.cff`](CITATION.cff) for the GitHub-
 formatted citation, or use:
 
 ```
-Elechi KW. Cellular composition shifts dominate the COVID-19 brain
-transcriptomic response: NF-κB, IFN/JAK-STAT and REST master regulators
-converge on a five-cell-type neurovascular signature in postmortem
-frontal cortex. Manuscript in preparation, 2026.
+Elechi KW, de Erausquin G. Cellular composition dominates the COVID-19
+frontal cortex transcriptome, while NF-κB, STAT1 and NR2F1 regulatory
+activity persists after composition correction. Manuscript in
+preparation, 2026.
 
 Code repository: https://github.com/kelyto30/covid-brain-aging-thesis
 ```

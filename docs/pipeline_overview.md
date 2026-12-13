@@ -1,12 +1,12 @@
 # Pipeline overview
 
-This document walks through the nine analysis scripts in `/scripts/`,
+This document walks through the eleven analysis scripts in `/scripts/`,
 in the order they should be executed. Each script reads inputs from
 the previous step's saved RDS objects (in `outliers_included/rdata/`)
 and writes new objects, tables, and figures to that same parent folder.
 
-A complete run from raw quants to all 13 manuscript figures takes
-approximately 30–45 minutes on a modern laptop. The slowest steps are
+A complete run from raw quants to all manuscript figures takes
+approximately 35–50 minutes on a modern laptop. The slowest steps are
 GSEA (step 3, ~5 minutes) and VIPER (step 4, ~3 minutes); everything
 else is seconds to a minute or two.
 
@@ -91,7 +91,7 @@ expected format (`tfmode` and `likelihood` slots per TF) and runs
 
 Reports 252 TFs, 12,088 TF-target interactions, and 31 significant
 TFs at padj < 0.05 (25 activated, 6 suppressed). Headline TFs:
-NFKB1 (+6.83), RELA (+6.91), STAT1/2/3 and IRF2 (NES +4.94 to +5.40),
+NFKB1 (+6.83), RELA (+6.91), STAT1/2/3 and IRF2 (NES +4.94 to +5.45),
 REST (+3.29, padj 0.016), HMBOX1 (-3.89), NR2F1 (-2.93).
 
 ---
@@ -123,11 +123,10 @@ tx2gene CSV.
 - `Figure11_LFC_uncorr_vs_corr_n45.png`
 - `Figure12_composition_summary_n45.png`
 
-Reports the headline composition-correction result: of the
-symbol-mapped DEGs in the n=45 analysis, only ~110 (~1.7%) survive
-composition correction, while ~6,493 (~98.3%) lose significance —
-indicating that the bulk transcriptomic signal is overwhelmingly
-composition-driven rather than cell-intrinsic.
+Prints a first-pass composition-correction count on the symbol-mapped
+DEGs. The final partition reported in the manuscript comes from step 9,
+which works on all 7,079 DEGs, separates genes made untestable by
+independent filtering, and requires the same direction of change.
 
 ---
 
@@ -195,14 +194,66 @@ to 6,603 / 3,715 / 2,888.
 
 ---
 
+## Step 9 — `step9_corrected_viper_and_composition_audit.R`
+
+Two parts, reading only saved objects from steps 2, 4 and 5.
+
+**Part A.** Reruns msVIPER (DoRothEA A/B/C, minsize 10, likelihood 1,
+one row per symbol by max |stat|) on the Wald statistics from the
+composition-corrected model `~ age + sex + neu_score + ast_score + group`.
+It first reruns the uncorrected analysis and checks that every NES
+matches `viper_df_n45.rds`. Each TF is classified as retained, lost,
+emerged, or not significant in either.
+
+**Part B.** Audits the composition partition for all 7,079 DEGs:
+NA padj from independent filtering or Cook's outliers, direction flips,
+effect-size attenuation on unshrunken log fold changes, standard-error
+inflation, collinearity (VIF for group), and overlap with BRETIGEA
+marker genes.
+
+**Inputs**: `res_raw_df_n45.rds`, `dds_corr_n45.rds`,
+`res_corr_apeglm_n45.rds`, `viper_df_n45.rds`, tx2gene CSV.
+**Outputs**:
+- `step9_res_corr_raw_n45.rds`, `step9_viper_df_corrected_n45.rds`
+- `step9_VIPER_uncorrected_vs_corrected.csv`
+- `step9_REST_NR2F1_targets_before_after.csv`
+- `step9_composition_audit_all_DEGs.csv`
+- `step9_summary.txt`
+- `step9_VIPER_NES_uncorrected_vs_corrected.png`
+
+Reports 92 of 6,282 testable DEGs (1.5%) cell-intrinsic, 6,190 (98.5%)
+composition-driven and 797 not testable; 38 TFs significant after
+correction, with RELA, NFKB1, IRF2, STAT3, STAT1, ZNF263, MAZ and NR2F1
+retained and REST lost (+3.29 to +0.15).
+
+---
+
+## Step 9b — `step9b_figures_after_correction.R`
+
+Draws the final composition and VIPER comparison figures from the
+step 9 tables (no model fitting) and prints the full lists of retained
+and emerged TFs.
+
+**Inputs**: `step9_composition_audit_all_DEGs.csv`,
+`step9_VIPER_uncorrected_vs_corrected.csv`.
+**Outputs**:
+- `Figure10_LFC_raw_uncorr_vs_corr_n45.png`
+- `Figure11_composition_partition_n45.png`
+- `Figure12_VIPER_before_after_n45.png`
+
+---
+
 ## Run order summary
 
 ```
 step1  → step2  → step3  → step4  → step5  → step6
                                                   ↓
                                 step7  →  step7b  →  step7d
+                                                  ↓
+                                      step9  →  step9b
 ```
 
 All step 7 scripts depend on outputs from step 1 through step 6.
+Step 9 needs steps 2, 4 and 5; step 9b needs step 9.
 Step 7b depends on the same RDS pool as step 7. Step 7d only needs
 `res_apeglm_n45.rds` from step 2.
