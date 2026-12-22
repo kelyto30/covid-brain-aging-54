@@ -27,7 +27,14 @@ QUANTS_DIR <- "/Users/yourname/path/to/GSE188847_quants"
 # These come bundled with the repository under /data/ and do
 # not normally need to be changed.
 META_PATH      <- file.path(PROJECT_ROOT, "data", "GSE188847_metadata_clean.csv")
-TX2GENE_PATH   <- file.path(PROJECT_ROOT, "data", "tx2gene.csv")
+#
+# TX2GENE_PATH is the mapping behind manuscript v5. Scripts step1 to
+# step9b need it to reproduce the published numbers.
+# TX2GENE_V104_PATH maps every quantified transcript. It is used by the
+# main analysis from Phase 1 onward, not by step1 to step9b.
+# See data/README.md for how the three mapping files differ.
+TX2GENE_PATH      <- file.path(PROJECT_ROOT, "data", "tx2gene_v5.csv.gz")
+TX2GENE_V104_PATH <- file.path(PROJECT_ROOT, "data", "tx2gene_v104.csv.gz")
 
 
 # ---- 4. OUTPUT DIRECTORIES ---------------------------------
@@ -60,7 +67,7 @@ if (!file.exists(TX2GENE_PATH)) {
 
 
 # ---- 6. TX2GENE READER -------------------------------------
-# Scripts expect the columns TXNAME, GENEID and GENENAME. The bundled
+# Scripts expect the columns TXNAME, GENEID and GENENAME. The older
 # data/tx2gene.csv was exported from biomaRt and uses the biomaRt names
 # (ensembl_transcript_id_version, ensembl_gene_id, external_gene_name),
 # so they are renamed here. A tx2gene file that already uses

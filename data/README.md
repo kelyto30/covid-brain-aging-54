@@ -1,7 +1,7 @@
 # Data
 
-This folder contains two reference files used by the analysis pipeline,
-plus instructions for obtaining the raw transcriptomic data which is
+This folder contains the metadata and mapping files used by the analysis
+pipeline, plus instructions for obtaining the raw transcriptomic data which is
 too large to commit to the repository.
 
 ## Files included
@@ -19,19 +19,40 @@ in the Mavrikaki et al. cohort (GEO accession GSE188847). Columns:
 - `age_group_60`: indicator (`<60` or `>=60`)
 - `diagnosis`: collapsed diagnostic label
 
-### `tx2gene.csv` (24 MB)
-Ensembl v104 (GRCh38) transcript-to-gene mapping table used by
-`tximport` to summarize transcript-level Salmon quantifications to
-gene-level counts. The file keeps its biomaRt column names, and
-`read_tx2gene()` in `config.R` renames them to the names the scripts use:
+### `GSE188847_metadata_v2.csv` and its dictionary
+Corrected metadata for 73 brain samples from 71 donors: the 54 above plus
+10 Young and 9 Old donors from the same GEO series. It adds library batch,
+matching group, postmortem interval and illness course, and flags two Old
+samples that come from the same people as two controls (O4 = CONTROL9,
+O9 = CONTROL12). Built by `scripts/phase0_baseline/01_build_metadata_v2.R`.
+Column meanings are in `GSE188847_metadata_v2_dictionary.csv`.
 
-- `ensembl_transcript_id_version` → `TXNAME`: Ensembl transcript ID with version
-- `ensembl_gene_id` → `GENEID`: Ensembl gene ID (no version suffix)
-- `external_gene_name` → `GENENAME`: HGNC gene symbol (blank for genes without one)
+The `diagnosis` column in the older `GSE188847_metadata_clean.csv` labels
+the nine ICU/VENT donors as COVID-19. Use `group` instead.
 
-This file is bundled with the repository to avoid forcing users to
-regenerate it. It corresponds to the Ensembl v104 release available
-at <https://ftp.ensembl.org/pub/release-104/>.
+### Transcript-to-gene mapping files
+`tximport` uses one of these to add transcript reads up to genes. The
+Salmon files contain 187,432 transcripts.
+
+| File | Rows | Transcripts not mapped | Use |
+|---|---|---|---|
+| `tx2gene_v5.csv.gz` | 274,578 | 5,616 | Reproduces manuscript v5. Default in `config.R` |
+| `tx2gene_v104.csv.gz` | 187,432 | 0 | Main analysis from Phase 1 onward |
+| `tx2gene.csv` | 533,740 | 9,079 | Kept for the record. Does not reproduce v5 |
+
+- **`tx2gene_v5.csv.gz`** is the original file behind v5 (created February
+  2026), converted from RDS with its contents unchanged. Its Ensembl release
+  was not recorded.
+- **`tx2gene_v104.csv.gz`** takes its gene assignments from the Ensembl v104
+  table published by the original authors. Transcript version numbers come
+  from the Salmon files, and only quantified transcripts are included. See
+  `THIRD_PARTY_NOTICES.md`.
+- **`tx2gene.csv`** was described here as Ensembl v104 until 22 December
+  2026. That was wrong: it holds 533,740 transcripts, against 258,710 in v104.
+  It keeps its biomaRt column names, which `read_tx2gene()` renames.
+
+Transcripts must match including their version number, for example
+`ENST00000387314.1`.
 
 ---
 

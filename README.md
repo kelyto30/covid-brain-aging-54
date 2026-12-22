@@ -39,12 +39,19 @@ covid-brain-aging-thesis/
 │   ├── step7b_regulons_and_composition.R
 │   ├── step7d_volcano_labels_v2.R
 │   ├── step9_corrected_viper_and_composition_audit.R
-│   └── step9b_figures_after_correction.R
+│   ├── step9b_figures_after_correction.R
+│   └── phase0_baseline/            (baseline audit, metadata v2, mapping check)
 ├── data/
 │   ├── README.md                   (data acquisition instructions)
+│   ├── THIRD_PARTY_NOTICES.md
 │   ├── GSE188847_metadata_clean.csv
-│   └── tx2gene.csv                 (Ensembl v104 tx → gene mapping)
+│   ├── GSE188847_metadata_v2.csv   (adds batch, postmortem interval, duplicates)
+│   ├── GSE188847_metadata_v2_dictionary.csv
+│   ├── tx2gene_v5.csv.gz           (mapping used for manuscript v5; the default)
+│   ├── tx2gene_v104.csv.gz         (complete Ensembl v104 mapping, for later phases)
+│   └── tx2gene.csv                 (older file; does not reproduce v5)
 └── docs/
+    ├── analysis_log.md             (dated record of checks and decisions)
     └── pipeline_overview.md        (one-page walkthrough of each script)
 ```
 
@@ -123,6 +130,14 @@ everything else is seconds to a minute or two.
 ---
 
 ## Headline statistics this pipeline reproduces
+
+These values need the mapping file `data/tx2gene_v5.csv.gz`, which
+`config.R` now uses. Before 22 December 2026 the repository used
+`data/tx2gene.csv` by mistake, which gives 6,993 DEGs instead of 7,079.
+With the correct file, steps 1, 2, 4, 5 and 9 were rerun from the raw GEO
+files and matched manuscript v5. Step 3 (GO enrichment) and the figure
+steps have not been rerun yet. See
+[`docs/analysis_log.md`](docs/analysis_log.md).
 
 | Quantity | Value |
 |---|---|
