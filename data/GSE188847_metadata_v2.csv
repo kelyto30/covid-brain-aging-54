@@ -1,0 +1,74 @@
+"geo_accession","sample_id","donor_id","group","sars_cov_2_status","age","sex","library_batch","matching_group","pmi_hours","icu_days_cases","hospital_days_cases","illness_days_cases","illness_days_approx","ad_diagnosis","neuro_history","duplicate_of","in_v5_comparison"
+"GSM5690952","COVID1","COVID1","COVID-19","positive",46,"M","B","A",13,28,49,155,FALSE,FALSE,"",,TRUE
+"GSM5690953","COVID2","COVID2","COVID-19","positive",57,"F","A","B",26,0,12,8,FALSE,FALSE,"",,TRUE
+"GSM5690954","COVID3","COVID3","COVID-19","positive",58,"F","B","B",42,7,33,22,FALSE,FALSE,"",,TRUE
+"GSM5690955","COVID4","COVID4","COVID-19","positive",62,"M","A","C",23,1,1,1,FALSE,FALSE,"",,TRUE
+"GSM5690956","COVID5","COVID5","COVID-19","positive",62,"M","B","C",40,28,51,90,FALSE,FALSE,"",,TRUE
+"GSM5690957","COVID6","COVID6","COVID-19","positive",64,"M","A","D",10,1,9,25,FALSE,FALSE,"",,TRUE
+"GSM5690958","COVID7","COVID7","COVID-19","positive",65,"M","B","D",17,1,15,25,FALSE,FALSE,"",,TRUE
+"GSM5690959","COVID8","COVID8","COVID-19","positive",72,"F","B","E",23,14,14,24,FALSE,FALSE,"prior stroke",,TRUE
+"GSM5690960","COVID9","COVID9","COVID-19","positive",75,"F","A","F",41,10,23,27,FALSE,FALSE,"",,TRUE
+"GSM5690961","COVID10","COVID10","COVID-19","positive",75,"M","B","G",25,0,20,66,FALSE,FALSE,"prior stroke",,TRUE
+"GSM5690962","COVID11","COVID11","COVID-19","positive",80,"F","A","H",8,8,25,27,FALSE,FALSE,"",,TRUE
+"GSM5690963","COVID12","COVID12","COVID-19","positive",84,"M","A","I",29,2,5,19,FALSE,FALSE,"",,TRUE
+"GSM5690964","CONTROL1","CONTROL1","Control","not_reported_positive",45,"M","B","A",20.47,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690965","CONTROL2","CONTROL2","Control","not_reported_positive",59,"F","B","B",30.25,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690966","CONTROL3","CONTROL3","Control","not_reported_positive",59,"F","B","B",21.67,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690967","CONTROL4","CONTROL4","Control","not_reported_positive",61,"M","A","C",12.5,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690968","CONTROL5","CONTROL5","Control","not_reported_positive",62,"M","B","C",23.93,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690969","CONTROL6","CONTROL6","Control","not_reported_positive",64,"M","B","D",27.68,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690970","CONTROL7","CONTROL7","Control","not_reported_positive",64,"M","A","D",28.21,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690971","CONTROL8","CONTROL8","Control","not_reported_positive",71,"F","B","E",20.3,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690972","CONTROL9","CONTROL9","Control","not_reported_positive",75,"F","B","F",24.5,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690973","CONTROL10","CONTROL10","Control","not_reported_positive",75,"M","B","G",14.16,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690974","CONTROL11","CONTROL11","Control","not_reported_positive",80,"F","A","H",22.08,,,,,FALSE,"Unaffected control",,TRUE
+"GSM5690975","CONTROL12","CONTROL12","Control","not_reported_positive",84,"M","A","I",15.5,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793236","COVID13","COVID13","COVID-19","positive",23,"M","C","J",37,1,13,227,FALSE,FALSE,"",,TRUE
+"GSM6793237","COVID14","COVID14","COVID-19","positive",38,"M","C","K",41,1,1,3,FALSE,FALSE,"",,TRUE
+"GSM6793238","COVID15","COVID15","COVID-19","positive",45,"M","C","L",18,8,33,42,FALSE,FALSE,"",,TRUE
+"GSM6793239","COVID16","COVID16","COVID-19","positive",62,"F","C","M",27,0,0,500,TRUE,FALSE,"Sarcoidosis complicated by temporal lobe epilepsy",,TRUE
+"GSM6793240","COVID17","COVID17","COVID-19","positive",62,"M","C","N",50,24,24,32,FALSE,FALSE,"",,TRUE
+"GSM6793241","COVID18","COVID18","COVID-19","positive",64,"F","D","O",18,21,21,16,FALSE,FALSE,"",,TRUE
+"GSM6793242","COVID19","COVID19","COVID-19","positive",53,"F","D","P",45,7,12,19,FALSE,FALSE,"",,TRUE
+"GSM6793243","COVID20","COVID20","COVID-19","positive",65,"F","D","Q",8,3,25,55,FALSE,FALSE,"",,TRUE
+"GSM6793244","COVID21","COVID21","COVID-19","positive",66,"M","D","R",11,7,8,22,FALSE,FALSE,"",,TRUE
+"GSM6793245","COVID22","COVID22","COVID-19","positive",84,"F","D","S",40,1,1,200,FALSE,TRUE,"Alzheimer Disease Braak IV/VI",,TRUE
+"GSM6793246","CONTROL13","CONTROL13","Control","not_reported_positive",24,"M","C","J",8,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793247","CONTROL14","CONTROL14","Control","not_reported_positive",38,"M","C","K",14,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793248","CONTROL15","CONTROL15","Control","not_reported_positive",44,"M","C","L",20,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793249","CONTROL16","CONTROL16","Control","not_reported_positive",61,"F","C","M",14,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793250","CONTROL17","CONTROL17","Control","not_reported_positive",62,"M","C","N",6,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793251","CONTROL18","CONTROL18","Control","not_reported_positive",63,"F","D","O",25,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793252","CONTROL19","CONTROL19","Control","not_reported_positive",52,"F","D","P",15,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793253","CONTROL20","CONTROL20","Control","not_reported_positive",67,"F","D","Q",25.95,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793254","CONTROL21","CONTROL21","Control","not_reported_positive",67,"M","D","R",15,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793255","CONTROL22","CONTROL22","Control","not_reported_positive",84,"F","D","S",19.25,,,,,FALSE,"Unaffected control",,TRUE
+"GSM6793256","CONTROL23","CONTROL23","Control","not_reported_positive",84,"F","D",,22.23,,,,,TRUE,"Alzheimer Disease Braak IV/VI",,TRUE
+"GSM6793257","ICUVENT1","ICUVENT1","ICU/VENT","not_reported_positive",71,"F","E",,10,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793258","ICUVENT2","ICUVENT2","ICU/VENT","not_reported_positive",85,"M","E",,16,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793259","ICUVENT3","ICUVENT3","ICU/VENT","not_reported_positive",22,"M","E",,33.5,,,,,FALSE,"Cocaine abuse with intoxication, unspecified;Hallucinogen use, unspecified, uncomplicated",,FALSE
+"GSM6793260","ICUVENT4","ICUVENT4","ICU/VENT","not_reported_positive",30,"M","E",,31.5,,,,,FALSE,"Opioid abuse with intoxication (primary diagnosis)",,FALSE
+"GSM6793261","ICUVENT5","ICUVENT5","ICU/VENT","not_reported_positive",59,"M","E",,25.5,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793262","ICUVENT6","ICUVENT6","ICU/VENT","not_reported_positive",51,"F","E",,20.5,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793263","ICUVENT7","ICUVENT7","ICU/VENT","not_reported_positive",71,"M","E",,26.23,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793264","ICUVENT8","ICUVENT8","ICU/VENT","not_reported_positive",50,"F","E",,16.45,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793265","ICUVENT9","ICUVENT9","ICU/VENT","not_reported_positive",74,"M","E",,21.35,,,,,FALSE,"Unaffected Control",,FALSE
+"GSM6793266","O1","O1","Old","not_reported_positive",71,"M","D",,18,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793267","O2","O2","Old","not_reported_positive",73,"F","D",,20,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793268","O3","O3","Old","not_reported_positive",75,"M","D",,17,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793269","O4","CONTROL9","Old","not_reported_positive",75,"F","D",,24.5,,,,,FALSE,"Unaffected control","CONTROL9",FALSE
+"GSM6793270","O5","O5","Old","not_reported_positive",78,"M","D",,19,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793271","O6","O6","Old","not_reported_positive",80,"F","D",,10,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793272","O7","O7","Old","not_reported_positive",82,"M","D",,22,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793273","O9","CONTROL12","Old","not_reported_positive",84,"M","D",,15.5,,,,,FALSE,"Unaffected control","CONTROL12",FALSE
+"GSM6793274","O10","O10","Old","not_reported_positive",100,"M","D",,6.17,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793275","Y1","Y1","Young","not_reported_positive",22,"M","D",,13,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793276","Y2","Y2","Young","not_reported_positive",22,"F","D",,9,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793277","Y3","Y3","Young","not_reported_positive",24,"M","D",,8,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793278","Y4","Y4","Young","not_reported_positive",24,"F","D",,9,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793279","Y5","Y5","Young","not_reported_positive",27,"F","D",,26,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793280","Y6","Y6","Young","not_reported_positive",30,"M","D",,20,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793281","Y7","Y7","Young","not_reported_positive",36,"M","D",,24,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793282","Y8","Y8","Young","not_reported_positive",37,"F","D",,9,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793283","Y9","Y9","Young","not_reported_positive",38,"M","D",,9,,,,,FALSE,"Unaffected control",,FALSE
+"GSM6793284","Y10","Y10","Young","not_reported_positive",38,"F","D",,9,,,,,FALSE,"Unaffected control",,FALSE
